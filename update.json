@@ -1,8 +1,8 @@
 {
-  "versionCode": 13,
-  "versionName": "1.4.2-test",
-  "apkUrl": "https://raw.githubusercontent.com/ZergSchamane69/FloweyPod-Updates/main/FloweyPod-v1.4.2-test.apk",
-  "sha256": "bc40b4468c4e43a58507b208446178acd9f7528fada7a5abf45f53c5fe3ed0e3",
-  "sizeBytes": 349734,
-  "notes": "TLS-1.2-Kompatibilität für Android 4.4 und vollständiger weltweiter Update-Test."
+  "versionCode": 15,
+  "versionName": "1.4.3-test",
+  "apkUrl": "https://raw.githubusercontent.com/ZergSchamane69/FloweyPod-Updates/main/FloweyPod-v1.4.3-test.apk",
+  "sha256": "c74c31ce6a26d3d9eb8c06735672d84b42921fa47793a2bd28cdcca083aa6066",
+  "sizeBytes": 352595,
+  "notes": "Android-4.4-Zertifikatskompatibilität mit DigiCert Global Root G2 und vollständiger weltweiter Update-Test."
 }
