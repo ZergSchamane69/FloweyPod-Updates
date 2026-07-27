@@ -17,23 +17,23 @@ jobs:
 
       - name: Download signed CI artifact
         run: |
-          curl --fail --location 'https://sdmntprukwest.oaiusercontent.com/files/00000000-3090-8243-ac1c-fccaeb0508f7/raw?se=2026-07-27T19:19:28Z&sp=r&sv=2026-02-06&sr=b&scid=23e9e80f-ea46-5be4-97e7-d4e679a097f7&skoid=76024c37-11e2-4c92-aa07-7e519fbe2d0f&sktid=a48cca56-e6da-484e-a814-9c849652bcb3&skt=2026-07-27T18:08:02Z&ske=2026-07-29T18:08:02Z&sks=b&skv=2026-02-06&sig=75xNVz2RgYXYFNDyeB1waBHkFVh1bb4aIUL7Yvxr7W4%3D' --output artifact.zip
-          unzip -j artifact.zip 'FloweyPod-v1.4.2-test.apk' -d .
+          curl --fail --location 'https://sdmntprpolandcentral.oaiusercontent.com/files/00000000-4aec-820a-a7a6-c619efc7a32b/raw?se=2026-07-27T19:41:37Z&sp=r&sv=2026-02-06&sr=b&scid=20fa2330-c428-5510-bcf6-37f9d546c1df&skoid=76024c37-11e2-4c92-aa07-7e519fbe2d0f&sktid=a48cca56-e6da-484e-a814-9c849652bcb3&skt=2026-07-27T18:03:52Z&ske=2026-07-29T18:03:52Z&sks=b&skv=2026-02-06&sig=O9rLd6db3lvPwDPu4K2kpjXiPXB6tlA046vBbMFZrc0%3D' --output artifact.zip
+          unzip -j artifact.zip 'FloweyPod-v1.4.3-test.apk' -d .
 
       - name: Generate secure update manifest
         run: |
-          APK='FloweyPod-v1.4.2-test.apk'
+          APK='FloweyPod-v1.4.3-test.apk'
           HASH="$(sha256sum "$APK" | awk '{print $1}')"
           SIZE="$(stat -c '%s' "$APK")"
-          printf '%s  %s\n' "$HASH" "$APK" > FloweyPod-v1.4.2-test.apk.sha256
+          printf '%s  %s\n' "$HASH" "$APK" > FloweyPod-v1.4.3-test.apk.sha256
           cat > update.json <<EOF
           {
-            "versionCode": 13,
-            "versionName": "1.4.2-test",
-            "apkUrl": "https://raw.githubusercontent.com/ZergSchamane69/FloweyPod-Updates/main/FloweyPod-v1.4.2-test.apk",
+            "versionCode": 15,
+            "versionName": "1.4.3-test",
+            "apkUrl": "https://raw.githubusercontent.com/ZergSchamane69/FloweyPod-Updates/main/FloweyPod-v1.4.3-test.apk",
             "sha256": "$HASH",
             "sizeBytes": $SIZE,
-            "notes": "TLS-1.2-Kompatibilität für Android 4.4 und vollständiger weltweiter Update-Test."
+            "notes": "Android-4.4-Zertifikatskompatibilität mit DigiCert Global Root G2 und vollständiger weltweiter Update-Test."
           }
           EOF
 
@@ -41,6 +41,6 @@ jobs:
         run: |
           git config user.name 'FloweyPod Update Bot'
           git config user.email 'floweypod-update@users.noreply.github.com'
-          git add FloweyPod-v1.4.2-test.apk FloweyPod-v1.4.2-test.apk.sha256 update.json
-          git commit -m 'Publish FloweyPod v1.4.2 TLS test update'
+          git add FloweyPod-v1.4.3-test.apk FloweyPod-v1.4.3-test.apk.sha256 update.json
+          git commit -m 'Publish FloweyPod v1.4.3 certificate compatibility test update'
           git push
