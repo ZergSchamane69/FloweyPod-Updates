@@ -1,8 +1,8 @@
 {
-  "versionCode": 15,
-  "versionName": "1.4.3-test",
-  "apkUrl": "https://raw.githubusercontent.com/ZergSchamane69/FloweyPod-Updates/main/FloweyPod-v1.4.3-test.apk",
-  "sha256": "c74c31ce6a26d3d9eb8c06735672d84b42921fa47793a2bd28cdcca083aa6066",
-  "sizeBytes": 352595,
-  "notes": "Android-4.4-Zertifikatskompatibilität mit DigiCert Global Root G2 und vollständiger weltweiter Update-Test."
+  "versionCode": 19,
+  "versionName": "1.4-industrial-md01-ota-test1",
+  "apkUrl": "https://raw.githubusercontent.com/ZergSchamane69/FloweyPod-Updates/test/ota-v19/FloweyPod-v1.4-industrial-md01-ota-test1.apk",
+  "sha256": "d27b26c6fb96ead86fb82cc4dcf274d85168d7aeec1981a5e4816c8684c1a39c",
+  "sizeBytes": 362249,
+  "notes": "Temporärer OTA-End-to-End-Test für FloweyPod Industrial MD-01. Kein Stable Release."
 }
