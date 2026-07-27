@@ -1,0 +1,46 @@
+name: Publish FloweyPod test update
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - '.github/workflows/import-test-update.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download signed CI artifact
+        run: |
+          curl --fail --location 'https://sdmntprpolandcentral.oaiusercontent.com/files/00000000-71c0-820a-81d9-e6dcbf80465c/raw?se=2026-07-27T19:03:22Z&sp=r&sv=2026-02-06&sr=b&scid=6959b5c7-9f85-525b-81fb-a14dfe28b569&skoid=76024c37-11e2-4c92-aa07-7e519fbe2d0f&sktid=a48cca56-e6da-484e-a814-9c849652bcb3&skt=2026-07-27T18:01:27Z&ske=2026-07-29T18:01:27Z&sks=b&skv=2026-02-06&sig=PJdCSiuRTKDAdw5wxuEUc/1YC1j0xTgGuLUpx0bCO0Q%3D' --output artifact.zip
+          unzip -j artifact.zip 'FloweyPod-v1.4.1-test.apk' -d .
+
+      - name: Generate secure update manifest
+        run: |
+          APK='FloweyPod-v1.4.1-test.apk'
+          HASH="$(sha256sum "$APK" | awk '{print $1}')"
+          SIZE="$(stat -c '%s' "$APK")"
+          printf '%s  %s\n' "$HASH" "$APK" > FloweyPod-v1.4.1-test.apk.sha256
+          cat > update.json <<EOF
+          {
+            "versionCode": 11,
+            "versionName": "1.4.1-test",
+            "apkUrl": "https://raw.githubusercontent.com/ZergSchamane69/FloweyPod-Updates/main/FloweyPod-v1.4.1-test.apk",
+            "sha256": "$HASH",
+            "sizeBytes": $SIZE,
+            "notes": "Erster weltweiter FloweyPod-Update-Test. Prüft Download, SHA-256, Paketname und App-Signatur."
+          }
+          EOF
+
+      - name: Publish update channel
+        run: |
+          git config user.name 'FloweyPod Update Bot'
+          git config user.email 'floweypod-update@users.noreply.github.com'
+          git add FloweyPod-v1.4.1-test.apk FloweyPod-v1.4.1-test.apk.sha256 update.json
+          git commit -m 'Publish FloweyPod v1.4.1 test update'
+          git push
