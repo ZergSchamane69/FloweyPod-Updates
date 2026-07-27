@@ -1,7 +1,7 @@
 {
   "versionCode": 19,
   "versionName": "1.4-industrial-md01-ota-test1",
-  "apkUrl": "https://raw.githubusercontent.com/ZergSchamane69/FloweyPod-Updates/test/ota-v19/FloweyPod-v1.4-industrial-md01-ota-test1.apk",
+  "apkUrl": "https://raw.githubusercontent.com/ZergSchamane69/FloweyPod-Updates/main/FloweyPod-v1.4-industrial-md01-ota-test1.apk",
   "sha256": "d27b26c6fb96ead86fb82cc4dcf274d85168d7aeec1981a5e4816c8684c1a39c",
   "sizeBytes": 362249,
   "notes": "Temporärer OTA-End-to-End-Test für FloweyPod Industrial MD-01. Kein Stable Release."
